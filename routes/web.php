@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\BeritaController;
 
 Route::get('/', function () {
     return view('welcome', [
@@ -110,25 +111,15 @@ Route::get('/mahasiswa/{nim}', [
     'show'
 ])->name('mahasiswa.show');   
 
-//public index 
+Route::get('/jurusan', [JurusanController::class, 'index'])
+    ->name('jurusan.index');
 
-Route::get('/jurusan', [JurusanController::class, 'index']);
-
-Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
-
-Route::fallback(function () {
-return response('Maaf, halaman yang Anda cari tidak tersedia.', 404);
-});
-
-Route::get('/jurusan',[JurusanController::class,'index'])
-->name('jurusan.index');
-
-Route::get('/jurusan/create',[JurusanController::class,'create'])
-->name('jurusan.create');
+Route::get('/jurusan/create', [JurusanController::class, 'create'])
+    ->name('jurusan.create');
 
 Route::post('/jurusan', [JurusanController::class, 'store'])
-->name('jurusan.store');
-
+    ->name('jurusan.store');
+    
 // Menampilkan daftar mata kuliah
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
     ->name('matakuliah.index');
@@ -144,3 +135,27 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
 // Menampilkan detail mata kuliah
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
     ->name('matakuliah.show');
+
+Route::get('/berita', [BeritaController::class, 'index']);
+
+Route::get('/berita/create', [BeritaController::class, 'create']);
+
+Route::post('/berita', [BeritaController::class, 'store']);
+
+Route::get('/jurusan', [JurusanController::class, 'index'])
+    ->name('jurusan.index');
+
+Route::get('/jurusan/create', [JurusanController::class, 'create'])
+    ->name('jurusan.create');
+
+Route::post('/jurusan', [JurusanController::class, 'store'])
+    ->name('jurusan.store');
+
+Route::get('/jurusan/{jurusan}', [JurusanController::class, 'show'])
+    ->name('jurusan.show');
+
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])
+    ->name('jurusan.update');
