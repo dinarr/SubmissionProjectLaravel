@@ -7,6 +7,7 @@ use App\Models\Peminjaman;
 
 class PeminjamanController extends Controller
 {
+    // INNER JOIN
     public function inner()
     {
         $data = Peminjaman::join(
@@ -28,9 +29,10 @@ class PeminjamanController extends Controller
         )
         ->get();
 
-        return view('join.inner', compact('data'));
+        return response()->json($data);
     }
 
+    // LEFT JOIN
     public function left()
     {
         $data = Anggota::leftJoin(
@@ -45,9 +47,10 @@ class PeminjamanController extends Controller
         )
         ->get();
 
-        return view('join.left', compact('data'));
+        return response()->json($data);
     }
 
+    // RELASI
     public function relasi()
     {
         $data = Peminjaman::with([
@@ -55,20 +58,22 @@ class PeminjamanController extends Controller
             'buku'
         ])->get();
 
-        return view('join.relasi', compact('data'));
+        return response()->json($data);
     }
 
+    // DATA AKTIF
     public function aktif()
     {
         $data = Anggota::has('peminjaman')->get();
 
-        return view('join.aktif', compact('data'));
+        return response()->json($data);
     }
 
+    // JUMLAH PEMINJAMAN
     public function jumlah()
     {
         $data = Anggota::withCount('peminjaman')->get();
 
-        return view('join.jumlah', compact('data'));
+        return response()->json($data);
     }
 }
